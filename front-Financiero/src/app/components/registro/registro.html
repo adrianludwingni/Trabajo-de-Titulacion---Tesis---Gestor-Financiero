@@ -1,0 +1,90 @@
+<div class="registro-container">
+
+  <h2>
+    Crear <span>{{ esAdmin ? 'cuenta administrador' : 'cuenta' }}</span>
+  </h2>
+
+  <form (ngSubmit)="registrar()" #form="ngForm">
+
+    <input
+      [(ngModel)]="usuario.nombre"
+      name="nombre"
+      placeholder="Nombre completo"
+      autocomplete="name"
+      [disabled]="cargando"
+      required />
+
+    <input
+      [(ngModel)]="usuario.correo"
+      name="correo"
+      type="email"
+      placeholder="Correo electrónico"
+      autocomplete="email"
+      (ngModelChange)="onCorreoChange()"
+      [disabled]="cargando"
+      required />
+
+    <input
+      [(ngModel)]="usuario.celular"
+      name="celular"
+      type="tel"
+      placeholder="Número de celular"
+      autocomplete="tel"
+      [disabled]="cargando"
+      required />
+
+    <input
+      [(ngModel)]="usuario.password"
+      name="password"
+      type="password"
+      [placeholder]="esAdmin ? 'Contraseña Firebase (acceso al panel)' : 'Contraseña'"
+      autocomplete="new-password"
+      [disabled]="cargando"
+      required />
+
+    <!-- ── Campos exclusivos del administrador ── -->
+    <ng-container *ngIf="esAdmin">
+
+      <input
+        [(ngModel)]="confirmarPassword"
+        name="confirmarPassword"
+        type="password"
+        placeholder="Confirmar contraseña Firebase"
+        autocomplete="new-password"
+        [disabled]="cargando"
+        required />
+
+      <input
+        [(ngModel)]="password2Admin"
+        name="password2Admin"
+        type="password"
+        placeholder="Segunda contraseña (panel administrador)"
+        autocomplete="new-password"
+        [disabled]="cargando"
+        required />
+
+      <p class="aviso-admin">
+        ⚠ Este registro es único. Guarde bien sus contraseñas.
+      </p>
+
+    </ng-container>
+
+    <button type="submit" [disabled]="cargando">
+      {{ cargando ? 'Creando cuenta...' : (esAdmin ? 'Crear cuenta administrador' : 'Registrarse') }}
+    </button>
+
+    <!-- Mensaje de estado -->
+    <p
+      *ngIf="mensaje"
+      class="mensaje"
+      [class.error]="mensajeTipo === 'error'"
+      [class.ok]="mensajeTipo === 'ok'"
+      [class.info]="mensajeTipo === 'info'">
+      {{ mensaje }}
+    </p>
+
+  </form>
+
+  <p>¿Ya tienes cuenta? <a routerLink="/Login">Inicia sesión</a></p>
+
+</div>

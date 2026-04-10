@@ -1,0 +1,28 @@
+<div class="login-container">
+  <h2>Iniciar Sesión</h2>
+  <form (ngSubmit)="login()">
+
+    <div>
+      <label>Correo</label>
+      <input type="email" [(ngModel)]="loginData.correo" name="correo" [disabled]="cargando" />
+    </div>
+
+    <div>
+      <label>Contraseña</label>
+      <input type="password" [(ngModel)]="loginData.password" name="password" [disabled]="cargando" />
+    </div>
+
+    <div *ngIf="mostrarPassword2">
+      <label>Segunda contraseña admin</label>
+      <input type="password" [(ngModel)]="loginData.password2" name="password2" [disabled]="cargando" />
+    </div>
+
+    <button type="submit" [disabled]="cargando">
+      {{ cargando ? 'Verificando...' : 'Ingresar' }}
+    </button>
+
+    <p *ngIf="mensaje">{{ mensaje }}</p>
+
+  </form>
+  <p><a routerLink="/Registro">¿No tienes cuenta? Regístrate aquí</a></p>
+</div>

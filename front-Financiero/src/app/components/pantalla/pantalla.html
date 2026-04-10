@@ -1,0 +1,138 @@
+<div class="dashboard-container" *ngIf="dashboard; else sinDashboard">
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-icon">↑</div>
+      <div class="stat-label">Ingresos Totales</div>
+      <div class="stat-value">${{ dashboard.total_ingreso | number:'1.2-2' }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">↓</div>
+      <div class="stat-label">Gastos Totales</div>
+      <div class="stat-value">${{ dashboard.total_egreso | number:'1.2-2' }}</div>
+      <div class="stat-sub">{{ dashboard.avance_presupuesto }}% del presupuesto</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">≡</div>
+      <div class="stat-label">Saldo disponible</div>
+      <div class="stat-value">${{ dashboard.saldo_disponible | number:'1.2-2' }}</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">%</div>
+      <div class="stat-label">Gasto / Ingreso</div>
+      <div class="stat-value">{{ dashboard.pct_utilizado }}%</div>
+      <div class="stat-sub">del ingreso utilizado</div>
+    </div>
+
+    <div class="stat-card">
+      <div class="stat-icon">◎</div>
+      <div class="stat-label">Presupuesto planificado</div>
+      <div class="stat-value">${{ dashboard.presupuesto_total | number:'1.2-2' }}</div>
+    </div>
+  </div>
+
+  <div class="charts-grid">
+    <div class="chart-card large">
+      <h3>Evolución financiera por período</h3>
+      <p>Línea de tiempo</p>
+      <div class="chart-box">
+        <canvas id="grafico1"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Gastos por categoría</h3>
+      <p>Barras</p>
+      <div class="chart-box">
+        <canvas id="grafico2"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Composición de ingresos</h3>
+      <p>Donut</p>
+      <div class="chart-box">
+        <canvas id="grafico3"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card large">
+      <h3>Planificado vs real por categoría</h3>
+      <p>Comparación por categoría</p>
+      <div class="chart-box">
+        <canvas id="grafico4"></canvas>
+      </div>
+    </div>
+
+    <div class="chart-card">
+      <h3>Presupuesto vs gasto real</h3>
+      <p>Resumen general</p>
+      <div class="chart-box">
+        <canvas id="grafico5"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="tables-grid">
+    <div class="table-card">
+      <h3>Detalle de gastos por categoría</h3>
+
+      <table *ngIf="dashboard.por_categoria?.length; else sinCategorias">
+        <thead>
+          <tr>
+            <th>Categoría</th>
+            <th>Monto</th>
+            <th>% del total</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let cat of dashboard.por_categoria">
+            <td>{{ cat.categoria }}</td>
+            <td>${{ cat.monto | number:'1.2-2' }}</td>
+            <td>{{ porcentaje(cat.monto) }}%</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #sinCategorias>
+        <p>Sin gastos registrados por categoría.</p>
+      </ng-template>
+    </div>
+
+    <div class="table-card">
+      <h3>Detalle planificado vs real</h3>
+
+      <table *ngIf="dashboard.plan_vs_real?.length; else sinPlanReal">
+        <thead>
+          <tr>
+            <th>Categoría</th>
+            <th>Planificado</th>
+            <th>Real</th>
+            <th>Diferencia</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of dashboard.plan_vs_real">
+            <td>{{ item.categoria }}</td>
+            <td>${{ item.planificado | number:'1.2-2' }}</td>
+            <td>${{ item.real | number:'1.2-2' }}</td>
+            <td>${{ item.diferencia | number:'1.2-2' }}</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <ng-template #sinPlanReal>
+        <p>Sin datos de presupuesto para comparar.</p>
+      </ng-template>
+    </div>
+  </div>
+</div>
+
+<ng-template #sinDashboard>
+  <div class="dashboard-empty">
+    <p>Carga el dashboard para ver los indicadores financieros.</p>
+    <button type="button">Cargar Dashboard</button>
+  </div>
+</ng-template>

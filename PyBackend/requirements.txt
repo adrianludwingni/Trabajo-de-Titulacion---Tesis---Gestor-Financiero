@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+pymongo
+fastapi
+uvicorn[standard]
+pymongo

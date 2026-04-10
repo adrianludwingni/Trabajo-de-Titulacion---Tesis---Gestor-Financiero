@@ -1,0 +1,197 @@
+<div class="pantalla2-container">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon">◈</div>
+      <div class="brand-text">
+        <h1>Sistema de Seguimiento Financiero Personal</h1>
+      </div>
+    </div>
+
+    <div class="user-box">
+      <div class="avatar">
+        {{ nombreUsuario.charAt(0).toUpperCase() }}
+      </div>
+      <div class="user-info">
+        <div class="user-name">{{ nombreUsuario }}</div>
+        <div class="user-mail">{{ correoUsuario }}</div>
+      </div>
+
+      <button type="button" (click)="cerrarSesion()">
+        ⏻ Salir
+      </button>
+    </div>
+  </header>
+
+  <nav class="tabs">
+    <button type="button" [class.active]="seccionActiva === 'ingresos'" (click)="seccionActiva = 'ingresos'">
+      ↑ Ingresos
+    </button>
+    <button type="button" [class.active]="seccionActiva === 'egresos'" (click)="seccionActiva = 'egresos'">
+      ↓ Egresos
+    </button>
+    <button type="button" [class.active]="seccionActiva === 'presupuesto'" (click)="seccionActiva = 'presupuesto'">
+      ◎ Presupuesto
+    </button>
+    <button type="button" [class.active]="seccionActiva === 'dashboard'" (click)="seccionActiva = 'dashboard'">
+      ▦ Dashboard
+    </button>
+    <button type="button" [class.active]="seccionActiva === 'reporte'" (click)="seccionActiva = 'reporte'">
+      ◉ Reporte
+    </button>
+  </nav>
+
+  <section *ngIf="seccionActiva === 'ingresos'" class="panel">
+    <h2>↑ Registro de Ingresos</h2>
+    <p>Registra ingresos personales por período para el control financiero mensual.</p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Período</label>
+        <input type="month" [(ngModel)]="ingreso.periodo_clave" />
+      </div>
+
+      <div class="field">
+        <label>Tipo de ingreso</label>
+        <select [(ngModel)]="ingreso.tipo">
+          <option value="">Seleccionar tipo</option>
+          <option *ngFor="let t of catalogos.tipos_ingreso" [value]="t">{{ t }}</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Monto (USD)</label>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="number" step="0.01" [(ngModel)]="ingreso.monto_ingreso" />
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Descripción / Referencia</label>
+        <textarea rows="3" [(ngModel)]="ingreso.descripcion"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="guardarIngreso()" [disabled]="cargando">
+        {{ cargando ? 'Guardando' : '✓ Registrar ingreso' }}
+      </button>
+    </div>
+  </section>
+
+  <section *ngIf="seccionActiva === 'egresos'" class="panel">
+    <h2>↓ Registro de Egresos</h2>
+    <p>Registra gastos personales por período usando categorías predefinidas.</p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Período</label>
+        <input type="month" [(ngModel)]="gasto.periodo_clave" />
+      </div>
+
+      <div class="field">
+        <label>Categoría de gasto</label>
+        <select [(ngModel)]="gasto.categoria">
+          <option value="">Seleccionar categoría</option>
+          <option *ngFor="let c of catalogos.categorias_egreso" [value]="c">{{ c }}</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label>Monto (USD)</label>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="number" step="0.01" [(ngModel)]="gasto.monto" />
+        </div>
+      </div>
+
+      <div class="field full">
+        <label>Descripción</label>
+        <textarea rows="3" [(ngModel)]="gasto.descripcion"></textarea>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="guardarGasto()" [disabled]="cargando">
+        {{ cargando ? 'Guardando' : '✓ Registrar egreso' }}
+      </button>
+    </div>
+  </section>
+
+  <section *ngIf="seccionActiva === 'presupuesto'" class="panel">
+    <h2>◎ Definir Presupuesto</h2>
+    <p>Establece el presupuesto mensual por categorías predefinidas.</p>
+
+    <div class="form-grid">
+      <div class="field">
+        <label>Período</label>
+        <input type="month" [(ngModel)]="presupuesto.periodo" />
+      </div>
+    </div>
+
+    <div class="budget-table">
+      <div class="budget-row budget-head">
+        <div>Categoría</div>
+        <div>Monto planificado (USD)</div>
+      </div>
+
+      <div class="budget-row" *ngFor="let item of presupuesto.categorias; let i = index">
+        <div>{{ item.categoria }}</div>
+        <div class="input-prefix">
+          <span>$</span>
+          <input type="number" step="0.01" [(ngModel)]="presupuesto.categorias[i].monto" />
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="guardarPresupuesto()" [disabled]="cargando">
+        {{ cargando ? 'Guardando' : '✓ Guardar presupuesto' }}
+      </button>
+    </div>
+  </section>
+
+  <section *ngIf="seccionActiva === 'dashboard'" class="panel">
+    <h2>▦ Dashboard Financiero</h2>
+
+    <div class="dashboard-toolbar">
+      <select [(ngModel)]="filtroPeriodo">
+        <option value="">Todos los períodos</option>
+        <option *ngFor="let p of periodosDisponibles" [value]="p">{{ p }}</option>
+      </select>
+
+      <button type="button" (click)="cargarDashboard()">↺ Actualizar</button>
+    </div>
+
+    <app-pantalla #pantallaRef></app-pantalla>
+  </section>
+
+  <section *ngIf="seccionActiva === 'reporte'" class="panel">
+    <h2>◉ Enviar Reporte</h2>
+    <p>Genera y envía el reporte financiero personal consolidado al administrador.</p>
+
+    <div class="report-box">
+      <h3>Reporte Financiero Personal</h3>
+      <p>
+        Se incluirá un resumen de ingresos, gastos, saldo disponible,
+        presupuesto planificado, análisis de gasto por categoría,
+        comparación planificado vs real y tendencia mensual.
+      </p>
+
+      <div class="report-meta">
+        <div><strong>Usuario:</strong> {{ nombreUsuario }}</div>
+        <div><strong>Correo:</strong> {{ correoUsuario }}</div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button type="button" (click)="enviarReporte()" [disabled]="cargando">
+        {{ cargando ? 'Enviando reporte' : '◉ Enviar reporte al administrador' }}
+      </button>
+    </div>
+  </section>
+
+  <div *ngIf="mensaje" class="mensaje" [ngClass]="tipoMensaje">
+    {{ tipoMensaje === 'ok' ? '✓' : '✗' }} {{ mensaje }}
+  </div>
+</div>
