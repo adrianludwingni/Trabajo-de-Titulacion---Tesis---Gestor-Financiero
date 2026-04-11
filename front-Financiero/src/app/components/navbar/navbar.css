@@ -1,59 +1,62 @@
-/* NAVBAR CONTENEDOR */
+/* NAVBAR */
 .navbar {
     width: 100%;
-    padding: 12px 24px;
+    padding: 16px 0;
 
-    background: rgba(255, 255, 255, 0.04);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    display: flex;
+    justify-content: center; /* 🔥 CENTRA TODO */
 
-    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.03);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+
+    backdrop-filter: blur(12px);
 
     position: sticky;
     top: 0;
     z-index: 1000;
 }
 
-/* LISTA */
+/* CONTENEDOR BOTONES */
 .nav-list {
     list-style: none;
     display: flex;
-    align-items: center;
-    gap: 28px;
+    gap: 18px;
     margin: 0;
-    padding: 0;
+    padding: 6px;
+
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
 
-/* LINKS */
+/* LINKS COMO BOTONES */
 .nav-list li a {
-    position: relative;
+    display: block;
+    padding: 10px 22px;
 
-    color: #dcdcdc;
+    color: #eaeaea;
     text-decoration: none;
+
     font-weight: 600;
     font-size: 0.95rem;
+
+    border-radius: 999px;
 
     transition: all 0.25s ease;
 }
 
 /* HOVER */
 .nav-list li a:hover {
+    background: rgba(103, 216, 255, 0.15);
     color: #67d8ff;
+
+    box-shadow: 0 0 12px rgba(103, 216, 255, 0.25);
 }
 
-/* EFECTO SUBRAYADO MODERNO */
-.nav-list li a::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: -4px;
+/* ACTIVO (IMPORTANTE) */
+.nav-list li a.active {
+    background: linear-gradient(135deg, #ffffff, #67d8ff);
+    color: #0a0a0f;
 
-    width: 0%;
-    height: 2px;
-
-    background: linear-gradient(90deg, #67d8ff, #ffffff);
-    transition: width 0.25s ease;
-}
-
-.nav-list li a:hover::after {
-    width: 100%;
+    box-shadow: 0 4px 18px rgba(103, 216, 255, 0.35);
 }
