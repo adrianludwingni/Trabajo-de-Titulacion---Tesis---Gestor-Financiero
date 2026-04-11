@@ -14,6 +14,7 @@ const ADMIN_CORREO = 'lnunezibarra@gmail.com';
   standalone: true,
   imports: [FormsModule, CommonModule, RouterLink],
   templateUrl: './login.html',
+  styleUrl: './login.css',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class Login {

@@ -1,28 +1,48 @@
 <div class="login-container">
-  <h2>Iniciar Sesión</h2>
+
+  <h2>
+    Iniciar <span>sesión</span>
+  </h2>
+
   <form (ngSubmit)="login()">
 
-    <div>
-      <label>Correo</label>
-      <input type="email" [(ngModel)]="loginData.correo" name="correo" [disabled]="cargando" />
-    </div>
+    <input
+      type="email"
+      [(ngModel)]="loginData.correo"
+      name="correo"
+      placeholder="Correo electrónico"
+      autocomplete="email"
+      [disabled]="cargando"
+      required />
 
-    <div>
-      <label>Contraseña</label>
-      <input type="password" [(ngModel)]="loginData.password" name="password" [disabled]="cargando" />
-    </div>
+    <input
+      type="password"
+      [(ngModel)]="loginData.password"
+      name="password"
+      placeholder="Contraseña"
+      autocomplete="current-password"
+      [disabled]="cargando"
+      required />
 
-    <div *ngIf="mostrarPassword2">
-      <label>Segunda contraseña admin</label>
-      <input type="password" [(ngModel)]="loginData.password2" name="password2" [disabled]="cargando" />
-    </div>
+    <input
+      *ngIf="mostrarPassword2"
+      type="password"
+      [(ngModel)]="loginData.password2"
+      name="password2"
+      placeholder="Segunda contraseña admin"
+      [disabled]="cargando"
+      required />
 
     <button type="submit" [disabled]="cargando">
       {{ cargando ? 'Verificando...' : 'Ingresar' }}
     </button>
 
-    <p *ngIf="mensaje">{{ mensaje }}</p>
+    <p *ngIf="mensaje" class="mensaje">
+      {{ mensaje }}
+    </p>
 
   </form>
-  <p><a routerLink="/Registro">¿No tienes cuenta? Regístrate aquí</a></p>
+
+  <p>¿No tienes cuenta? <a routerLink="/Registro">Regístrate aquí</a></p>
+
 </div>

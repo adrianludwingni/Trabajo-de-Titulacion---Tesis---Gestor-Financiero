@@ -13,19 +13,19 @@
     font-family: 'DM Sans', sans-serif;
 }
 
-/* ── Fondo animado ── */
+/* Fondo animado */
 .registro-container::before {
     content: '';
     position: fixed;
     inset: 0;
     background:
-        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(99, 55, 255, 0.15) 0%, transparent 60%),
-        radial-gradient(ellipse 50% 60% at 80% 80%, rgba(0, 210, 190, 0.10) 0%, transparent 60%);
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(103, 216, 255, 0.10) 0%, transparent 60%),
+        radial-gradient(ellipse 50% 60% at 80% 80%, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
     pointer-events: none;
     z-index: 0;
 }
 
-/* ── Contenedor ── */
+/* Contenedor */
 .registro-container {
     position: relative;
     z-index: 1;
@@ -37,8 +37,8 @@
     padding: 2rem;
 }
 
-/* ── Tarjeta ── */
-form {
+/* Tarjeta */
+.registro-container form {
     background: rgba(255, 255, 255, 0.03);
     border: 1px solid rgba(255, 255, 255, 0.08);
     border-radius: 24px;
@@ -47,15 +47,15 @@ form {
     max-width: 440px;
     backdrop-filter: blur(20px);
     box-shadow:
-        0 0 0 1px rgba(99, 55, 255, 0.1),
+        0 0 0 1px rgba(103, 216, 255, 0.10),
         0 40px 80px rgba(0, 0, 0, 0.5);
     display: flex;
     flex-direction: column;
     gap: 1.2rem;
 }
 
-/* ── Título ── */
-h2 {
+/* Título */
+.registro-container h2 {
     font-family: 'Syne', sans-serif;
     font-size: 2.2rem;
     font-weight: 800;
@@ -65,18 +65,18 @@ h2 {
     letter-spacing: -0.03em;
 }
 
-h2 span {
-    background: linear-gradient(135deg, #6337ff, #00d2be);
+.registro-container h2 span {
+    background: linear-gradient(135deg, #ffffff, #67d8ff);
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
 }
 
-/* ── Inputs ── */
-input {
+/* Inputs */
+.registro-container input {
     width: 100%;
     background: rgba(255, 255, 255, 0.05);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 12px;
     padding: 0.9rem 1.2rem;
     color: #fff;
@@ -86,72 +86,102 @@ input {
     transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
 }
 
-input::placeholder {
+.registro-container input::placeholder {
     color: rgba(255, 255, 255, 0.25);
 }
 
-input:focus {
-    border-color: rgba(99, 55, 255, 0.6);
-    background: rgba(99, 55, 255, 0.07);
-    box-shadow: 0 0 0 3px rgba(99, 55, 255, 0.15);
+.registro-container input:focus {
+    border-color: rgba(103, 216, 255, 0.6);
+    background: rgba(103, 216, 255, 0.07);
+    box-shadow: 0 0 0 3px rgba(103, 216, 255, 0.15);
 }
 
-/* ── Botón ── */
-button[type="submit"] {
+/* Botón */
+.registro-container button[type="submit"] {
     width: 100%;
     padding: 1rem;
     margin-top: 0.5rem;
-    background: linear-gradient(135deg, #6337ff, #4f2bcc);
+    background: linear-gradient(135deg, #ffffff, #67d8ff);
     border: none;
     border-radius: 12px;
-    color: #fff;
+    color: #0a0a0f;
     font-family: 'Syne', sans-serif;
     font-size: 1rem;
     font-weight: 700;
     letter-spacing: 0.03em;
     cursor: pointer;
     transition: transform 0.15s, box-shadow 0.2s, opacity 0.2s;
-    box-shadow: 0 4px 20px rgba(99, 55, 255, 0.4);
+    box-shadow: 0 4px 20px rgba(103, 216, 255, 0.25);
     position: relative;
     overflow: hidden;
 }
 
-button[type="submit"]::after {
+.registro-container button[type="submit"]::after {
     content: '';
     position: absolute;
     inset: 0;
-    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12), transparent);
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.18), transparent);
     opacity: 0;
     transition: opacity 0.2s;
 }
 
-button[type="submit"]:hover {
+.registro-container button[type="submit"]:hover {
     transform: translateY(-2px);
-    box-shadow: 0 8px 30px rgba(99, 55, 255, 0.55);
+    box-shadow: 0 8px 30px rgba(103, 216, 255, 0.35);
 }
 
-button[type="submit"]:hover::after {
+.registro-container button[type="submit"]:hover::after {
     opacity: 1;
 }
 
-button[type="submit"]:active {
+.registro-container button[type="submit"]:active {
     transform: translateY(0);
 }
 
-/* ── Link login ── */
-.registro-container>p {
+/* Aviso admin */
+.aviso-admin {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #9fe9ff;
+    background: rgba(103, 216, 255, 0.08);
+    border: 1px solid rgba(103, 216, 255, 0.15);
+    padding: 0.9rem 1rem;
+    border-radius: 12px;
+}
+
+/* Mensajes */
+.mensaje {
+    font-size: 0.92rem;
+    text-align: center;
+    line-height: 1.5;
+}
+
+.mensaje.error {
+    color: #ff8a8a;
+}
+
+.mensaje.ok {
+    color: #9ff0b5;
+}
+
+.mensaje.info {
+    color: #9fe9ff;
+}
+
+/* Link login */
+.registro-container > p {
     margin-top: 1.5rem;
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(255, 255, 255, 0.45);
     font-size: 0.88rem;
 }
 
-.registro-container>p a {
-    color: #a78bff;
+.registro-container > p a {
+    color: #9fe9ff;
     text-decoration: none;
     font-weight: 500;
     transition: color 0.2s;
 }
 
-.registro-container>p a:hover {
-    color: #6337ff;
+.registro-container > p a:hover {
+    color: #67d8ff;
 }

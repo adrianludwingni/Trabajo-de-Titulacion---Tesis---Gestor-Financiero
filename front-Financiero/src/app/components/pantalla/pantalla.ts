@@ -17,6 +17,7 @@ const PALETA = {
   rosa: '#ff6b9d',
   indigo: '#5e60ce',
   lima: '#b5e48c',
+  celeste: '#67d8ff',
   fondo: '#0d1117',
   borde: '#1e2533',
   texto: '#c9d1d9',
@@ -34,7 +35,7 @@ const PALETA = {
 export class Pantalla implements OnDestroy {
   dashboard: any = null;
   cargandoDashboard = false;
-  private graficos: (Chart | null)[] = [null, null, null, null, null];
+  private graficos: (Chart | null)[] = [null, null, null, null, null, null];
 
   constructor(
     private api: ApiService,
@@ -295,6 +296,44 @@ export class Pantalla implements OnDestroy {
           ...defaultOpts,
           cutout: '65%',
           scales: undefined
+        } as any
+      });
+    }
+    const c6 = this.ctx('grafico6');
+    if (c6) {
+      this.graficos[5] = new Chart(c6, {
+        type: 'line',
+        data: {
+          labels: periodos.length ? periodos : ['Sin datos'],
+          datasets: [{
+            label: 'Saldo disponible',
+            data: saldos.length ? saldos : [0],
+            borderColor: PALETA.celeste,
+            backgroundColor: 'rgba(103,216,255,0.10)',
+            tension: 0.35,
+            fill: true,
+            pointBackgroundColor: PALETA.celeste,
+            pointBorderColor: PALETA.fondo,
+            pointBorderWidth: 2,
+            pointRadius: 5,
+            pointHoverRadius: 7,
+            borderWidth: 3
+          }]
+        },
+        options: {
+          ...defaultOpts,
+          plugins: {
+            ...defaultOpts.plugins,
+            legend: {
+              labels: {
+                color: PALETA.texto,
+                font: { size: 11 },
+                padding: 16,
+                boxWidth: 12
+              }
+            }
+          },
+          interaction: { mode: 'index', intersect: false }
         } as any
       });
     }

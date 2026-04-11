@@ -315,13 +315,19 @@ def dashboard(usuario_id: str = Header(None), periodo: Optional[str] = None):
     for p in evolucion:
         evolucion[p]["saldo"] = evolucion[p]["ingreso"] - evolucion[p]["egreso"]
 
-    pres = presupuesto.find_one(filtro_base, sort=[("actualizado", -1)]) if periodo else presupuesto.find_one(
-        {"usuario_id": usuario_id, **({"periodo": periodo} if periodo else {})},
-        sort=[("actualizado", -1)]
-    )
+        lista_presupuestos = list(presupuesto.find(filtro_base))
 
-    categorias_presupuesto = pres.get("categorias", []) if pres else []
-    mapa_presupuesto = {item.get("categoria"): safe_float(item.get("monto")) for item in categorias_presupuesto}
+    mapa_presupuesto = {categoria: 0.0 for categoria in CATEGORIAS_EGRESO}
+
+    for pres in lista_presupuestos:
+        for item in pres.get("categorias", []):
+            categoria = item.get("categoria")
+            monto = safe_float(item.get("monto"))
+
+            if categoria in mapa_presupuesto:
+                mapa_presupuesto[categoria] += monto
+            else:
+                mapa_presupuesto[categoria] = monto
 
     plan_vs_real = []
     for categoria in CATEGORIAS_EGRESO:

@@ -42,7 +42,6 @@
       [disabled]="cargando"
       required />
 
-    <!-- ── Campos exclusivos del administrador ── -->
     <ng-container *ngIf="esAdmin">
 
       <input
@@ -73,7 +72,6 @@
       {{ cargando ? 'Creando cuenta...' : (esAdmin ? 'Crear cuenta administrador' : 'Registrarse') }}
     </button>
 
-    <!-- Mensaje de estado -->
     <p
       *ngIf="mensaje"
       class="mensaje"

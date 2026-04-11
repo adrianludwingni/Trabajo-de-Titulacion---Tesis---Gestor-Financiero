@@ -1,26 +1,59 @@
-nav {
-    background-color: #333;
-    padding: 0.5em;
+/* NAVBAR CONTENEDOR */
+.navbar {
+    width: 100%;
+    padding: 12px 24px;
+
+    background: rgba(255, 255, 255, 0.04);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(10px);
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
 }
 
-nav ul {
+/* LISTA */
+.nav-list {
     list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 28px;
     margin: 0;
     padding: 0;
-    display: flex;
 }
 
-nav ul li {
-    margin-right: 1.5em;
-}
+/* LINKS */
+.nav-list li a {
+    position: relative;
 
-nav ul li a {
-    color: white;
+    color: #dcdcdc;
     text-decoration: none;
-    font-weight: bold;
-    transition: color 0.3s;
+    font-weight: 600;
+    font-size: 0.95rem;
+
+    transition: all 0.25s ease;
 }
 
-nav ul li a:hover {
-    color: #ff9800;
+/* HOVER */
+.nav-list li a:hover {
+    color: #67d8ff;
+}
+
+/* EFECTO SUBRAYADO MODERNO */
+.nav-list li a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -4px;
+
+    width: 0%;
+    height: 2px;
+
+    background: linear-gradient(90deg, #67d8ff, #ffffff);
+    transition: width 0.25s ease;
+}
+
+.nav-list li a:hover::after {
+    width: 100%;
 }
