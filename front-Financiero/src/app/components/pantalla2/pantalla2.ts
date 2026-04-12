@@ -64,6 +64,7 @@ export class Pantalla2 implements OnInit {
     this.nombreUsuario = sessionStorage.getItem('nombre') || 'Usuario';
     this.correoUsuario = sessionStorage.getItem('correo') || '';
     this.cargarCatalogos();
+    this.cargarPeriodosDisponibles();
   }
 
   private cargarCatalogos() {
@@ -99,6 +100,19 @@ export class Pantalla2 implements OnInit {
           ]
         };
         this.inicializarPresupuesto();
+        this.cdr.detectChanges();
+      }
+    });
+  }
+
+  private cargarPeriodosDisponibles() {
+    this.api.obtenerPeriodos().subscribe({
+      next: (periodos: string[]) => {
+        this.periodosDisponibles = (periodos || []).sort();
+        this.cdr.detectChanges();
+      },
+      error: () => {
+        this.periodosDisponibles = [];
         this.cdr.detectChanges();
       }
     });

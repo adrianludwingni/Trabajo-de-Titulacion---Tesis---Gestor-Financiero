@@ -274,6 +274,26 @@ def obtener_presupuesto(usuario_id: str = Header(None), periodo: Optional[str] =
     doc["_id"] = str(doc["_id"])
     return doc
 
+@app.get("/periodos")
+def obtener_periodos(usuario_id: str = Header(None)):
+    if not usuario_id:
+        raise HTTPException(400, "No se recibió usuario_id")
+
+    periodos = set()
+
+    for item in ingresos.find({"usuario_id": usuario_id}, {"periodo": 1}):
+        if item.get("periodo"):
+            periodos.add(item["periodo"])
+
+    for item in egresos.find({"usuario_id": usuario_id}, {"periodo": 1}):
+        if item.get("periodo"):
+            periodos.add(item["periodo"])
+
+    for item in presupuesto.find({"usuario_id": usuario_id}, {"periodo": 1}):
+        if item.get("periodo"):
+            periodos.add(item["periodo"])
+
+    return sorted(list(periodos))
 
 @app.get("/dashboard")
 def dashboard(usuario_id: str = Header(None), periodo: Optional[str] = None):
@@ -286,6 +306,7 @@ def dashboard(usuario_id: str = Header(None), periodo: Optional[str] = None):
 
     lista_ingresos = list(ingresos.find(filtro_base))
     lista_egresos = list(egresos.find(filtro_base))
+    lista_presupuestos = list(presupuesto.find(filtro_base))
 
     total_ingreso = sum(safe_float(i.get("monto_ingreso") or i.get("monto")) for i in lista_ingresos)
     total_egreso = sum(safe_float(g.get("monto")) for g in lista_egresos)
@@ -314,8 +335,6 @@ def dashboard(usuario_id: str = Header(None), periodo: Optional[str] = None):
 
     for p in evolucion:
         evolucion[p]["saldo"] = evolucion[p]["ingreso"] - evolucion[p]["egreso"]
-
-        lista_presupuestos = list(presupuesto.find(filtro_base))
 
     mapa_presupuesto = {categoria: 0.0 for categoria in CATEGORIAS_EGRESO}
 

@@ -47,8 +47,8 @@ export class Login {
       return;
     }
 
+    this.mensaje = '';
     this.cargando = true;
-    this.mensaje  = '';
     this.cdr.detectChanges();
 
     if (correo === ADMIN_CORREO) {
@@ -58,63 +58,52 @@ export class Login {
     }
   }
 
-  // ── ADMIN: Firebase Auth + Realtime Database ──────────────────
+  // ── ADMIN ─────────────────────────────
   private async loginAdmin(correo: string, password: string) {
     try {
-      // 1️⃣ Verificar en Firebase Auth
       const credencial = await signInWithEmailAndPassword(this.auth, correo, password);
       const uid = credencial.user.uid;
 
-      // 2️⃣ Obtener datos del admin desde Realtime Database
       const snapshot = await get(ref(this.db, `admins/${uid}`));
 
       if (!snapshot.exists()) {
-        this.mensaje  = 'No se encontraron datos del administrador';
-        this.cargando = false;
-        this.cdr.detectChanges();
+        this.setError('No se encontraron datos del administrador');
         return;
       }
 
       const adminData = snapshot.val();
 
-      // 3️⃣ Si tiene password2 y aún no se ha mostrado el campo → pedirla
       if (adminData.password2 && !this.mostrarPassword2) {
         this.mostrarPassword2 = true;
-        this.mensaje  = 'Ingrese la segunda contraseña del panel';
-        this.cargando = false;
-        this.cdr.detectChanges();
+        this.setError('Ingrese la segunda contraseña del panel');
         return;
       }
 
-      // 4️⃣ Validar password2
       if (adminData.password2) {
         const password2Ingresada = this.loginData.password2.trim();
 
         if (!password2Ingresada) {
-          this.mensaje  = 'Ingrese la segunda contraseña';
-          this.cargando = false;
-          this.cdr.detectChanges();
+          this.setError('Ingrese la segunda contraseña');
           return;
         }
 
         if (password2Ingresada !== adminData.password2) {
-          this.mensaje  = 'La segunda contraseña es incorrecta';
-          this.cargando = false;
-          this.cdr.detectChanges();
+          this.setError('La segunda contraseña es incorrecta');
           return;
         }
       }
 
-      // 5️⃣ Todo correcto → guardar sesión y redirigir
       sessionStorage.clear();
-      sessionStorage.setItem('usuario_id', uid);      sessionStorage.setItem('rol',     'admin');
-      sessionStorage.setItem('nombre',  adminData.nombre  ?? '');
-      sessionStorage.setItem('correo',  adminData.correo  ?? '');
+      sessionStorage.setItem('usuario_id', uid);
+      sessionStorage.setItem('rol', 'admin');
+      sessionStorage.setItem('nombre', adminData.nombre ?? '');
+      sessionStorage.setItem('correo', adminData.correo ?? '');
       sessionStorage.setItem('celular', adminData.celular ?? '');
 
-      this.mensaje  = '¡Bienvenido administrador!';
+      this.mensaje = '¡Bienvenido administrador!';
       this.cargando = false;
       this.cdr.detectChanges();
+
       setTimeout(() => this.router.navigate(['/admin']), 1200);
 
     } catch (err: any) {
@@ -126,35 +115,43 @@ export class Login {
         'auth/too-many-requests'  : 'Demasiados intentos. Intente más tarde',
         'auth/invalid-credential' : 'Correo o contraseña incorrectos'
       };
-      this.mensaje  = errores[err?.code] ?? 'Error de autenticación';
-      this.cargando = false;
-      this.cdr.detectChanges();
+
+      this.setError(errores[err?.code] ?? 'Error de autenticación');
     }
   }
 
-  // ── USUARIO NORMAL: solo MongoDB ──────────────────────────────
+  // ── USUARIO NORMAL ─────────────────────
   private loginUsuario() {
     this.api.login(this.loginData).subscribe({
       next: (res: any) => {
         sessionStorage.clear();
         sessionStorage.setItem('usuario_id', res.usuario_id);
-        sessionStorage.setItem('rol',        res.rol);
-        sessionStorage.setItem('nombre',     res.nombre);
-        sessionStorage.setItem('correo',     res.correo);
+        sessionStorage.setItem('rol', res.rol);
+        sessionStorage.setItem('nombre', res.nombre);
+        sessionStorage.setItem('correo', res.correo);
 
         this.cargando = false;
         this.cdr.detectChanges();
+
         this.router.navigate(['/pantalla2']);
       },
       error: (err) => {
         const detalle = err?.error?.detail || '';
+
         const mensajes: Record<string, string> = {
           'Credenciales incorrectas': 'Correo o contraseña incorrectos'
         };
-        this.mensaje  = mensajes[detalle] ?? detalle ?? 'Error al conectar con el servidor';
-        this.cargando = false;
-        this.cdr.detectChanges();
+
+        setTimeout(() => {
+          this.setError(mensajes[detalle] ?? detalle ?? 'Error al conectar con el servidor');
+        }, 400);
       }
     });
+  }
+
+  private setError(msg: string) {
+    this.mensaje = msg;
+    this.cargando = false;
+    this.cdr.detectChanges();
   }
 }

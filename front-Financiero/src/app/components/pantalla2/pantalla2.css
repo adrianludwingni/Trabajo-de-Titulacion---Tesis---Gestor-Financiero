@@ -237,16 +237,31 @@
 .field select,
 .field textarea,
 .dashboard-toolbar select {
-  width: 100%;
-  border: 1px solid rgba(255, 255, 255, 0.10);
-  background: rgba(255, 255, 255, 0.04);
+  min-width: 260px;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.025));
   color: #ffffff;
+  border: 1px solid rgba(103, 216, 255, 0.22);
   border-radius: 14px;
-  padding: 13px 14px;
-  font-size: 0.95rem;
-  font-family: 'DM Sans', sans-serif;
-  outline: none;
-  transition: all 0.2s ease;
+  padding: 13px 42px 13px 14px;
+  box-shadow: 0 8px 24px rgba(103, 216, 255, 0.10);
+  cursor: pointer;
+  color-scheme: dark;
+}
+
+.dashboard-toolbar select option {
+  background: #12161f;
+  color: #ffffff;
+}
+
+.dashboard-toolbar select:focus {
+  border-color: rgba(103, 216, 255, 0.45);
+  box-shadow:
+    0 0 0 3px rgba(103, 216, 255, 0.12),
+    0 8px 24px rgba(103, 216, 255, 0.10);
 }
 
 .field textarea {

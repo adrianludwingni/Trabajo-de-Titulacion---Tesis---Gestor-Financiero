@@ -18,6 +18,7 @@ export class ApiService {
   registro(data: any): Observable<any> {
     return this.http.post(`${this.base}/registro`, data);
   }
+
   login(data: any): Observable<any> {
     return this.http.post(`${this.base}/login`, data);
   }
@@ -31,10 +32,12 @@ export class ApiService {
   guardarIngreso(data: any): Observable<any> {
     return this.http.post(`${this.base}/ingresos`, data, { headers: this.headers() });
   }
+
   listarIngresos(periodo?: string): Observable<any> {
     const params = periodo ? `?periodo=${periodo}` : '';
     return this.http.get(`${this.base}/ingresos${params}`, { headers: this.headers() });
   }
+
   eliminarIngreso(id: string): Observable<any> {
     return this.http.delete(`${this.base}/ingresos/${id}`, { headers: this.headers() });
   }
@@ -43,10 +46,12 @@ export class ApiService {
   guardarGasto(data: any): Observable<any> {
     return this.http.post(`${this.base}/gastos`, data, { headers: this.headers() });
   }
+
   listarGastos(periodo?: string): Observable<any> {
     const params = periodo ? `?periodo=${periodo}` : '';
     return this.http.get(`${this.base}/gastos${params}`, { headers: this.headers() });
   }
+
   eliminarGasto(id: string): Observable<any> {
     return this.http.delete(`${this.base}/gastos/${id}`, { headers: this.headers() });
   }
@@ -55,9 +60,15 @@ export class ApiService {
   guardarPresupuesto(data: any): Observable<any> {
     return this.http.post(`${this.base}/presupuesto`, data, { headers: this.headers() });
   }
+
   obtenerPresupuesto(periodo?: string): Observable<any> {
     const params = periodo ? `?periodo=${periodo}` : '';
     return this.http.get(`${this.base}/presupuesto${params}`, { headers: this.headers() });
+  }
+
+  // ── Períodos ──
+  obtenerPeriodos(): Observable<any> {
+    return this.http.get(`${this.base}/periodos`, { headers: this.headers() });
   }
 
   // ── Dashboard ──
@@ -75,9 +86,11 @@ export class ApiService {
   adminReportes(): Observable<any> {
     return this.http.get(`${this.base}/admin/reportes`);
   }
+
   adminUsuarios(): Observable<any> {
     return this.http.get(`${this.base}/admin/usuarios`);
   }
+
   adminResumenGlobal(): Observable<any> {
     return this.http.get(`${this.base}/admin/resumen-global`);
   }
